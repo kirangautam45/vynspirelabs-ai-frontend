@@ -1,36 +1,113 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Blog App
+
+A modern, full-featured blog application built with Next.js 16, React 19, and TypeScript. Features user authentication, rich text editing, and a clean responsive UI.
+
+## Features
+
+- **Authentication** - User registration and login with client-side auth guards
+- **Rich Text Editor** - TipTap-powered editor with formatting support and link embedding
+- **Post Management** - Create, edit, view, and delete blog posts
+- **Search & Filter** - Search posts by title/content and filter by author
+- **Infinite Scroll** - Lazy loading of posts for better performance
+- **Dark/Light Mode** - Theme switching support
+- **Responsive Design** - Mobile-first UI with Tailwind CSS
+- **SEO Optimized** - Metadata for all pages with dynamic generation for posts
+- **Error Handling** - Error boundaries and 404 pages for better UX
+- **Loading States** - Skeleton loaders and suspense boundaries
+
+## Tech Stack
+
+- **Framework**: Next.js 16 (App Router)
+- **Language**: TypeScript
+- **UI**: React 19, Tailwind CSS 4
+- **State Management**: Zustand
+- **Forms**: React Hook Form + Yup validation
+- **Rich Text**: TipTap Editor
+- **HTTP Client**: Axios
+- **Icons**: Lucide React
+- **Notifications**: React Hot Toast
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
+- Node.js 18.17 or later
+- npm, yarn, pnpm, or bun
+
+### Installation
+
+1. Clone the repository:
+```bash
+git clone https://github.com/kirangautam45/vynspirelabs-ai-frontend.git
+cd vynspirelabs-ai-frontend
+```
+
+2. Install dependencies:
+```bash
+npm install
+# or
+yarn install
+```
+
+3. Set up environment variables:
+```bash
+cp .env.example .env
+```
+
+4. Run the development server:
 ```bash
 npm run dev
 # or
 yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+5. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `NEXT_PUBLIC_API_URL` | API base URL | `https://jsonplaceholder.typicode.com` |
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├── app/                    # Next.js App Router pages
+│   ├── (auth)/            # Auth pages (login, register)
+│   ├── (protected)/       # Protected pages (dashboard, posts)
+│   ├── layout.tsx         # Root layout
+│   ├── page.tsx           # Home page
+│   └── not-found.tsx      # 404 page
+├── components/
+│   ├── editor/            # Rich text editor components
+│   ├── forms/             # Form components (login, register, post)
+│   ├── layout/            # Header, Footer
+│   ├── posts/             # Post-related components
+│   └── ui/                # Reusable UI components
+├── hooks/                 # Custom React hooks
+├── lib/
+│   ├── api/               # API client and endpoints
+│   ├── validations/       # Yup schemas
+│   └── utils.ts           # Utility functions
+├── providers/             # React context providers
+├── store/                 # Zustand stores
+└── types/                 # TypeScript type definitions
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start development server |
+| `npm run build` | Build for production |
+| `npm run start` | Start production server |
+| `npm run lint` | Run ESLint |
 
-## Deploy on Vercel
+## API
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The app uses [JSONPlaceholder](https://jsonplaceholder.typicode.com) as a mock API for posts. User authentication is handled client-side with localStorage.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## License
+
+MIT
